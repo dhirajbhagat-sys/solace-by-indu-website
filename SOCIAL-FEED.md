@@ -1,0 +1,9 @@
+# Solace social feed
+- Instagram Login API, own Creator account @solacebyindu, permission instagram_business_basic. No publishing, messages or comments required.
+- Generate a fresh long-lived Instagram User access token in Meta's developer app. In Netlify Project configuration > Environment variables add IG_ACCESS_TOKEN as a secret, Functions scope. Never commit it or paste into a chat. Set a supported IG_API_VERSION if Meta requires a version other than v23.0.
+- For initial testing set the token only for the Deploy Preview context; redeploy preview, then use Functions > refresh-social-feed > Run now. Inspect the function log and /api/social-feed on the preview. Production stays untouched.
+- Scheduled refresh runs at 00:30 UTC (06:00 IST) once production is published; run manually for the initial populate. Scheduled functions cannot be invoked via public URL.
+- On each successful run, the six most recent Reel records are cached in Netlify Blobs. Public read endpoint is /api/social-feed. Failed runs retain cached data; no-data, failed image or failed embed states preserve an Instagram link. The existing manually selected video remains fallback until the feed is populated.
+- Tokens never reach browser. Renewal token stored encrypted in a separate private blob store, using the initial secret as key material, and refreshed every 30 days. If token is revoked or replaced, set a fresh secret and redeploy. Previews use deploy-specific storage; production uses a site-wide store. Never log API token or raw API responses.
+- Expand by adding authorized YouTube/Facebook providers to the normalized feed schema and supported frontend player layouts; no extra provider is enabled now.
+- Run npm test and npm run build. Build copies root static assets to dist and excludes backend code. If adding asset directories later, extend scripts/build.mjs.
