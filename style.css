@@ -310,3 +310,15 @@ body{font-weight:400}
 .ig-embed{display:flex;justify-content:center;width:100%;min-width:0}
 .ig-embed .instagram-media{margin:0 auto !important}
 @media(max-width:860px){.ig-in{gap:28px}}
+
+.ig-art{height:340px}
+.ph{width:180px;height:320px}
+button.ph{padding:0;font-family:inherit;color:#fff;cursor:pointer;appearance:none;-webkit-appearance:none}
+.ig-poster{transition:transform .2s}.ig-poster:hover{transform:rotate(2deg) scale(1.04)}
+.cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.5px}
+.ig-modal{position:fixed;inset:0;z-index:100;background:rgba(30,36,26,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.ig-modal[hidden]{display:none}
+.ig-modal-box{background:#fff;border-radius:16px;width:100%;max-width:420px;max-height:88vh;overflow:auto;padding:14px}
+.ig-close{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--sage-deep);font-size:28px;line-height:1;cursor:pointer;z-index:101}
+.form-msg{background:#F7E6E1;color:#7A3B2E;border-radius:8px;padding:12px 14px;font-size:14px;margin:0}
+@media(max-width:860px){.ph{width:150px;height:270px}.ig-art{height:290px}}
