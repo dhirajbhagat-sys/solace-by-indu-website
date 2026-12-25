@@ -306,3 +306,7 @@ body{font-weight:400}
 .ty-card{max-width:560px;margin:34px auto 0;text-align:center}
 .ty-card .chips{justify-content:center}
 @media(max-width:860px){.ig-in{grid-template-columns:1fr;padding:30px 22px}.ig-art{order:-1;height:290px}.fx{flex-direction:column;align-items:flex-start}}
+
+.ig-embed{display:flex;justify-content:center;width:100%;min-width:0}
+.ig-embed .instagram-media{margin:0 auto !important}
+@media(max-width:860px){.ig-in{gap:28px}}
