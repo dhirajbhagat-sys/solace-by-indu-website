@@ -341,3 +341,11 @@ button.ph{padding:0;font-family:inherit;color:#fff;cursor:pointer;appearance:non
 .reel-controls button{border:1px solid var(--sage-deep);background:var(--card);color:var(--sage-deep);width:40px;height:40px;border-radius:50%;font:inherit;cursor:pointer}
 .reel-controls button:disabled{opacity:.4;cursor:default}
 @media(max-width:640px){.reel-track{grid-auto-columns:78%;gap:12px}.reel-poster{border-radius:10px}.ig-in.feed-ready{padding:28px 16px}}
+
+.sample-note{font-size:13px;color:var(--ink-soft);text-align:center;margin:0 0 14px}
+.sample-poster{cursor:default;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:24px 16px;text-align:center}
+.sample-poster.sample-0{background:#DCE3D2;color:#37402F}
+.sample-poster.sample-1{background:#EBD9D3;color:#593F3B}
+.sample-poster.sample-2{background:#E6DDC8;color:#4E5C41}
+.sample-small{font-size:10px;letter-spacing:2px}
+.sample-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(23px,3vw,35px);line-height:1.1}

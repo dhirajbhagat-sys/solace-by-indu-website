@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateLead,sheetRow,redirectFor} from '../netlify/lib/lead-core.mjs';
+const sample=(extra={})=>new URLSearchParams({'form-name':'enquiry',name:'Example Person',email:'sample@example.com',phone:'',interest:'Confidence coaching',message:'=1+1',consent:'yes',...extra});
+test('valid enquiry maps to raw Sheets row and thank-you',()=>{const lead=validateLead(sample());assert.equal(redirectFor(lead),'/thank-you');assert.equal(sheetRow(lead)[7],'=1+1');assert.equal(sheetRow(lead)[8],'yes');assert.equal(lead.newsletter,'no');});
+test('journal consent preserved separately',()=>{const lead=validateLead(sample({'form-name':'journal',newsletter:'yes'}));assert.equal(redirectFor(lead),'/journal-thanks');assert.equal(lead.newsletter,'yes');assert.equal(lead.message,'');});
+test('invalid consent, honeypot and malformed email rejected',()=>{for(const extra of [{consent:'no'},{'bot-field':'spam'},{email:'invalid'},{interest:'unknown'}])assert.throws(()=>validateLead(sample(extra)));});
