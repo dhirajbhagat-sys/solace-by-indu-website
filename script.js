@@ -2,16 +2,7 @@ document.querySelectorAll('.menu-btn').forEach(function(b){var m=document.getEle
 b.addEventListener('click',function(){b.setAttribute('aria-expanded',m.classList.toggle('open'))});
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open')})})});
 
-document.querySelectorAll('form[data-netlify]').forEach(function(f){
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var btn=f.querySelector('button[type=submit]'),msg=f.querySelector('.form-msg'),label=btn.textContent;
-    btn.disabled=true;btn.textContent='Sending\u2026';if(msg)msg.hidden=true;
-    fetch('/',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-      .then(function(r){if(r.ok||r.type==='opaqueredirect'){window.location.href=f.getAttribute('action');}else{throw new Error(r.status);}})
-      .catch(function(){btn.disabled=false;btn.textContent=label;if(msg)msg.hidden=false;});
-  });
-});
+// Forms submit natively to Netlify; success pages are set in the form actions.
 (function(){
   var open=document.querySelector('[data-ig-open]'),m=document.getElementById('igModal');if(!open||!m)return;
   var slot=document.getElementById('igSlot'),close=m.querySelector('.ig-close'),url=open.getAttribute('data-ig-url');
