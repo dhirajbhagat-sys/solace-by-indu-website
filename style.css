@@ -338,3 +338,7 @@ button.ph{padding:0;font-family:inherit;color:#fff;cursor:pointer;appearance:non
 @media(max-width:380px){.nav{padding-inline:12px;gap:8px}.brand svg{width:24px;height:24px}.brand-text .name{font-size:15px}.nav-cta.enquiry-nav{padding:7px 11px}.menu-btn{padding:6px 8px}}
 
 @media(max-width:860px){.split>#enquiry-form{order:-1}}
+
+
+/* Center site-wide footer */
+.site-footer .fx{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:19px}.site-footer .fx-links,.site-footer .fx-social{justify-content:center}.site-footer .fx-copy{text-align:center}.site-footer .fx-social a{width:43px;height:43px}
