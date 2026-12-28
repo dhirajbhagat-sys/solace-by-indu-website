@@ -47,7 +47,7 @@
   }
   function activate() {
     active=true; updateConsent("granted"); loadTag();
-    if (!sentPage) { sentPage=true; event(gtm?"solace_page_view":"page_view"); }
+    if (!sentPage) { sentPage=true; event(gtm?"solace_page_view":"page_view"); if(page==="/gratitude-journal") event("journal_view"); }
     var pending = read(pendingKey,true);
     if (pending) {
       try {
