@@ -2,10 +2,11 @@
 // No browser-callable handler is intended; Netlify verifies platform-event signatures.
 // The legacy payload has stable submission id, unlike the field-only modern event.
 const RELAY_ENDPOINT = 'https://relay-whatsapp-studio.alightboar16.chatgpt.site/api/events/solace';
-const SITE_FORM = 'enquiry';
+const SITE_FORMS = ['enquiry','journal'];
 
 export function buildLead(payload) {
-  if (payload?.form_name !== SITE_FORM) return null;
+  if (!SITE_FORMS.includes(payload?.form_name)) return null;
+  const journal = payload.form_name === 'journal';
   const d = payload.data || {};
   if (d.consent !== 'yes' || d['bot-field']) return null;
   const name = typeof d.name === 'string' ? d.name.trim().slice(0,100) : '';
@@ -13,18 +14,18 @@ export function buildLead(payload) {
   const id = typeof payload.id === 'string' ? payload.id : '';
   const timestamp = Date.parse(payload.created_at);
   if (!name || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[A-Za-z0-9_-]{8,100}$/.test(id) || !Number.isFinite(timestamp)) {
-    throw new Error('Verified enquiry is missing required contact or submission metadata.');
+    throw new Error('Verified form is missing required contact or submission metadata.');
   }
   // Do not forward phone, interest, private message, IP, or other personal narrative.
   return {
-    event: 'lead.created',
-    event_id: 'netlify-enquiry-' + id,
+    event: journal ? 'journal.requested' : 'lead.created',
+    event_id: 'netlify-' + payload.form_name + '-' + id,
     customer: {
       name, email,
-      enquiry_response_consent: true,
+      ...(journal ? {journal_response_consent:true} : {enquiry_response_consent:true}),
       whatsapp_opt_in: false,
-      email_marketing_opt_in: false,
-      consent_source: 'Solace website enquiry form',
+      email_marketing_opt_in: journal && d.newsletter === 'yes',
+      consent_source: 'Solace website ' + payload.form_name + ' form',
       consent_timestamp: new Date(timestamp).toISOString(),
     },
     data: {},
@@ -55,7 +56,7 @@ export default async function handler(req) {
       if (status === 202 || status === 200) {
         const result = await response.json();
         if ((result.intakeAccepted === true || result.sending === false) && (result.duplicate === true || result.status === 'Received')) {
-          console.log('Solace enquiry accepted by Relay; check Relay for email dispatch status.');
+          console.log('Solace form accepted by Relay; check Relay for email dispatch status.');
           return new Response(null,{status:204});
         }
         throw new Error('Unexpected Relay response.');
@@ -67,5 +68,5 @@ export default async function handler(req) {
     }
   }
   // Never log visitor details, request headers, secrets, or response bodies.
-  throw new Error('Relay enquiry staging failed (HTTP '+(status||'unconfirmed')+').');
+  throw new Error('Relay form staging failed (HTTP '+(status||'unconfirmed')+').');
 }
