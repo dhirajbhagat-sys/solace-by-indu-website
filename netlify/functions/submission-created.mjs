@@ -1,4 +1,5 @@
 // Netlify verified form event, legacy event filename provides submission id and timestamp.
+// Enquiry and journal requests use the same signed adapter.
 // No browser-callable handler is intended; Netlify verifies platform-event signatures.
 // The legacy payload has stable submission id, unlike the field-only modern event.
 const RELAY_ENDPOINT = 'https://relay-whatsapp-studio.alightboar16.chatgpt.site/api/events/solace';
