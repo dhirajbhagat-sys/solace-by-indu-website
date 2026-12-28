@@ -43,7 +43,7 @@ export default async function handler(req) {
     try {
       const response = await fetch(RELAY_ENDPOINT, {
         method:'POST', redirect:'error',
-        signal:AbortSignal.timeout(8000),
+        signal:AbortSignal.timeout(18000),
         headers: {
           'Content-Type':'application/json',
           'X-Relay-Event-Key':eventKey,
@@ -54,8 +54,8 @@ export default async function handler(req) {
       status = response.status;
       if (status === 202 || status === 200) {
         const result = await response.json();
-        if (result.sending === false && (result.duplicate === true || result.status === 'Received')) {
-          console.log('Solace enquiry staged in Relay; sending disabled.');
+        if ((result.intakeAccepted === true || result.sending === false) && (result.duplicate === true || result.status === 'Received')) {
+          console.log('Solace enquiry accepted by Relay; check Relay for email dispatch status.');
           return new Response(null,{status:204});
         }
         throw new Error('Unexpected Relay response.');
